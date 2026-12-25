@@ -8,8 +8,9 @@ if ! kind get clusters | grep -Fxq "$cluster"; then
 fi
 kubectl config use-context "kind-$cluster"
 docker build -t highload:local .
-docker image inspect highload:local --format '{{.Size}}' | tee /tmp/highload-image-size
-test "$(cat /tmp/highload-image-size)" -lt 300000000
+mkdir -p runs/kind
+docker image inspect highload:local --format '{{.Size}}' | tee runs/kind/image-size.txt
+test "$(cat runs/kind/image-size.txt)" -lt 300000000
 kind load docker-image highload:local --name "$cluster"
 
 helm upgrade --install traefik traefik --repo https://traefik.github.io/charts \

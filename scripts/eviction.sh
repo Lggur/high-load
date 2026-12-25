@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-port="${REDIS_TEST_PORT:-16380}"
 tmp="$(mktemp -d)"
-redis-server --bind 127.0.0.1 --port "$port" --save "" --appendonly no \
+redis-server --port 0 --unixsocket "$tmp/redis.sock" --unixsocketperm 700 \
+  --save "" --appendonly no \
   --maxmemory 2mb --maxmemory-policy volatile-lru >"$tmp/redis.log" 2>&1 &
 pid=$!
 cleanup() {
@@ -12,7 +12,7 @@ cleanup() {
   rm -rf "$tmp"
 }
 trap cleanup EXIT
-cli=(redis-cli -h 127.0.0.1 -p "$port")
+cli=(redis-cli -s "$tmp/redis.sock")
 for i in {1..30}; do
   if ! kill -0 "$pid" 2>/dev/null; then cat "$tmp/redis.log"; exit 1; fi
   if "${cli[@]}" ping >/dev/null 2>&1; then break; fi

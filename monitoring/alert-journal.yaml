@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: alert-journal
+  namespace: highload
+spec:
+  selector:
+    matchLabels: {app: alert-journal}
+  template:
+    metadata:
+      labels: {app: alert-journal}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: journal
+          image: python:3.12-alpine
+          command: ["python", "-u", "-c"]
+          args:
+            - |
+              from http.server import BaseHTTPRequestHandler, HTTPServer
+
+              class Journal(BaseHTTPRequestHandler):
+                  def do_POST(self):
+                      print(self.rfile.read(int(self.headers["Content-Length"])).decode())
+                      self.send_response(204)
+                      self.end_headers()
+
+              HTTPServer(("", 8080), Journal).serve_forever()
+          ports:
+            - {name: http, containerPort: 8080}
+          resources:
+            requests: {cpu: 10m, memory: 16Mi}
+            limits: {memory: 48Mi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: alert-journal
+  namespace: highload
+spec:
+  selector: {app: alert-journal}
+  ports:
+    - {port: 8080, targetPort: http}

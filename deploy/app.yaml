@@ -1,0 +1,148 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: highload
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: redis
+  namespace: highload
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: redis
+  template:
+    metadata:
+      labels:
+        app: redis
+    spec:
+      containers:
+        - name: redis
+          image: redis:7.4.6-alpine
+          args: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "32mb", "--maxmemory-policy", "volatile-lru"]
+          ports:
+            - name: redis
+              containerPort: 6379
+          readinessProbe:
+            exec:
+              command: ["redis-cli", "ping"]
+            periodSeconds: 3
+          resources:
+            requests: {cpu: 50m, memory: 48Mi}
+            limits: {memory: 96Mi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis
+  namespace: highload
+spec:
+  selector:
+    app: redis
+  ports:
+    - port: 6379
+      targetPort: redis
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: highload
+  namespace: highload
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: highload
+  template:
+    metadata:
+      labels:
+        app: highload
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: service
+          image: highload:local
+          imagePullPolicy: Never
+          env:
+            - {name: REDIS_ADDR, value: "redis:6379"}
+            - {name: CACHE_ENABLED, value: "true"}
+            - {name: PPROF_ADDR, value: "127.0.0.1:6060"}
+          ports:
+            - name: http
+              containerPort: 8080
+          resources:
+            requests: {cpu: 50m, memory: 32Mi}
+            limits: {cpu: "1", memory: 128Mi}
+          readinessProbe:
+            httpGet: {path: /readyz, port: http}
+            periodSeconds: 3
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            capabilities:
+              drop: ["ALL"]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: highload
+  namespace: highload
+  labels:
+    app: highload
+spec:
+  selector:
+    app: highload
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: highload
+  namespace: highload
+spec:
+  ingressClassName: traefik
+  rules:
+    - http:
+        paths:
+          - path: /analyze
+            pathType: Exact
+            backend:
+              service:
+                name: highload
+                port: {name: http}
+          - path: /metrics
+            pathType: Exact
+            backend:
+              service:
+                name: highload
+                port: {name: http}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: highload
+  namespace: highload
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: highload
+  minReplicas: 2
+  maxReplicas: 5
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70

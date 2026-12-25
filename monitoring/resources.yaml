@@ -1,0 +1,33 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: highload
+  namespace: highload
+  labels:
+    release: observability
+spec:
+  selector:
+    matchLabels:
+      app: highload
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 5s
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: highload
+  namespace: highload
+  labels:
+    release: observability
+spec:
+  groups:
+    - name: highload
+      interval: 5s
+      rules:
+        - alert: HighloadAnomalyBurst
+          expr: sum(increase(highload_anomalies_total[1m])) > 5
+          annotations:
+            summary: "Более пяти аномалий за минуту"
+            description: "Проверьте поступающие значения CPU и RPS."

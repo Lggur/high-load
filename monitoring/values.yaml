@@ -1,0 +1,21 @@
+grafana:
+  defaultDashboardsEnabled: false
+alertmanager:
+  config:
+    global:
+      resolve_timeout: 5m
+    route:
+      receiver: journal
+      group_by: ["alertname"]
+      group_wait: 5s
+      group_interval: 1m
+      repeat_interval: 4h
+      routes:
+        - matchers: ['alertname="HighloadAnomalyBurst"']
+          receiver: highload
+    receivers:
+      - name: journal
+      - name: highload
+        webhook_configs:
+          - url: http://alert-journal.highload.svc:8080/alerts
+            send_resolved: true

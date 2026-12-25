@@ -1,0 +1,8 @@
+**
+!go.mod
+!go.sum
+!cmd/
+!cmd/service/
+!cmd/service/**
+!internal/
+!internal/**

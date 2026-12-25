@@ -1,0 +1,67 @@
+Проверка после снятия нагрузки
+2026-12-24T22:47:59+05:00
+NAME          STATUS   ROLES                  AGE   VERSION
+highload-vm   Ready    control-plane,master   14m   v1.32.5+k3s1
+NAME                     SERVICE                      AVAILABLE   AGE
+v1beta1.metrics.k8s.io   kube-system/metrics-server   True        14m
+NAME                        CPU(cores)   MEMORY(bytes)
+highload-7897746876-8hk5f   8m           4Mi
+highload-7897746876-f57p7   6m           6Mi
+highload-7897746876-jwtmh   5m           3Mi
+highload-7897746876-nb8tf   9m           4Mi
+highload-7897746876-rtz4s   8m           4Mi
+redis-6c99b54b6b-2228g      176m         8Mi
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE
+highload   5/3     5            5           14m
+NAME       REFERENCE             TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+highload   Deployment/highload   cpu: 20%/70%   2         5         5          14m
+
+HTTP 502
+
+Состояние после стабилизации
+2026-12-24T22:48:37+05:00
+NAME                            READY   STATUS        RESTARTS        AGE
+pod/highload-7897746876-8hk5f   1/1     Running       1 (2m18s ago)   12m
+pod/highload-7897746876-f57p7   1/1     Running       0               11m
+pod/highload-7897746876-jwtmh   0/1     Terminating   1 (2m24s ago)   14m
+pod/highload-7897746876-nb8tf   1/1     Running       1 (2m24s ago)   14m
+pod/highload-7897746876-rtz4s   0/1     Terminating   0               11m
+pod/redis-6c99b54b6b-2228g      1/1     Running       0               14m
+
+NAME                                           REFERENCE             TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/highload   Deployment/highload   cpu: <unknown>/70%   2         5         3          15m
+NAME                     SERVICE                      AVAILABLE                  AGE
+v1beta1.metrics.k8s.io   kube-system/metrics-server   False (MissingEndpoints)   15m
+{"revision":"52","samples":51,"timestamp":"2026-12-24T17:36:18.374492Z","forecast":{"cpu":50,"rps":500},"z_score":{"cpu":0,"rps":0},"anomaly":false}
+HTTP 200
+highload_anomalies_total 0
+HTTP 200
+
+Проверка после увеличения тайм-аутов metrics-server
+2026-12-24T22:49:51+05:00
+NAME                     SERVICE                      AVAILABLE   AGE
+v1beta1.metrics.k8s.io   kube-system/metrics-server   True        16m
+NAME                        CPU(cores)   MEMORY(bytes)
+highload-7897746876-9h4r8   22m          3Mi
+highload-7897746876-pr5z7   21m          4Mi
+NAME                            READY   STATUS    RESTARTS        AGE
+pod/highload-7897746876-8hk5f   1/1     Running   1 (3m31s ago)   13m
+pod/highload-7897746876-9h4r8   1/1     Running   0               35s
+pod/highload-7897746876-f57p7   1/1     Running   0               12m
+pod/highload-7897746876-nb8tf   1/1     Running   1 (3m37s ago)   15m
+pod/highload-7897746876-pr5z7   1/1     Running   0               50s
+pod/redis-6c99b54b6b-2228g      1/1     Running   0               15m
+
+NAME                                           REFERENCE             TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/highload   Deployment/highload   cpu: <unknown>/70%   2         5         5          16m
+{"revision":"52","samples":51,"timestamp":"2026-12-24T17:36:18.374492Z","forecast":{"cpu":50,"rps":500},"z_score":{"cpu":0,"rps":0},"anomaly":false}
+HTTP 200
+highload_anomalies_total 0
+HTTP 200
+
+HPA снова получает CPU
+2026-12-24T22:50:22+05:00
+NAME       REFERENCE             TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+highload   Deployment/highload   cpu: 14%/70%   2         5         5          16m
+NAME                     SERVICE                      AVAILABLE   AGE
+v1beta1.metrics.k8s.io   kube-system/metrics-server   True        16m

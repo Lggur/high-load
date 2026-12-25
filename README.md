@@ -83,4 +83,5 @@ go tool pprof -top cpu.pprof
 - [Отчёт](output/pdf/otchet.pdf)
 - [Презентация](output/pdf/prezentatsiya.pdf)
 - [Фактические замеры и скриншоты](evidence/README.md)
+- [Проверка Ingress и HPA в рабочем K3s](evidence/kubernetes-live/README.md)
 - [Манифесты приложения](deploy/app.yaml) и [мониторинга](monitoring/resources.yaml)

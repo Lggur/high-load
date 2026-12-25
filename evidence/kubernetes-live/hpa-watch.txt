@@ -1,0 +1,18 @@
+NAME       REFERENCE             TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+highload   Deployment/highload   cpu: 12%/70%   2         5         2          2m55s
+highload   Deployment/highload   cpu: 86%/70%   2         5         2          3m7s
+highload   Deployment/highload   cpu: 404%/70%   2         5         3          3m26s
+highload   Deployment/highload   cpu: <unknown>/70%   2         5         5          3m55s
+highload   Deployment/highload   cpu: <unknown>/70%   2         5         5          4m36s
+highload   Deployment/highload   cpu: <unknown>/70%   2         5         5          4m55s
+highload   Deployment/highload   cpu: <unknown>/70%   2         5         5          5m11s
+highload   Deployment/highload   cpu: <unknown>/70%   2         5         5          5m27s
+highload   Deployment/highload   cpu: 117%/70%        2         5         5          5m44s
+highload   Deployment/highload   cpu: 187%/70%        2         5         5          5m58s
+highload   Deployment/highload   cpu: 199%/70%        2         5         5          6m14s
+highload   Deployment/highload   cpu: 203%/70%        2         5         5          6m29s
+highload   Deployment/highload   cpu: 199%/70%        2         5         5          6m46s
+highload   Deployment/highload   cpu: 198%/70%        2         5         5          7m1s
+highload   Deployment/highload   cpu: 177%/70%        2         5         5          7m17s
+highload   Deployment/highload   cpu: 196%/70%        2         5         5          7m33s
+highload   Deployment/highload   cpu: 220%/70%        2         5         5          7m49s

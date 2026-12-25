@@ -1,0 +1,10 @@
+NAME                            READY   STATUS    RESTARTS   AGE
+pod/highload-7897746876-8hk5f   1/1     Running   0          4m50s
+pod/highload-7897746876-f57p7   1/1     Running   0          4m28s
+pod/highload-7897746876-jwtmh   1/1     Running   0          7m25s
+pod/highload-7897746876-nb8tf   1/1     Running   0          7m26s
+pod/highload-7897746876-rtz4s   1/1     Running   0          4m23s
+pod/redis-6c99b54b6b-2228g      1/1     Running   0          7m26s
+
+NAME                                           REFERENCE             TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/highload   Deployment/highload   cpu: 220%/70%   2         5         5          7m58s

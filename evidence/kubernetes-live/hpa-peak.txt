@@ -1,0 +1,38 @@
+Пять готовых реплик во время нагрузки
+2026-12-24T22:38:05+05:00
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE
+highload   5/5     5            5           4m41s
+NAME                        READY   STATUS    RESTARTS   AGE     IP           NODE          NOMINATED NODE   READINESS GATES
+highload-7897746876-8hk5f   1/1     Running   0          95s     10.42.0.8    highload-vm   <none>           <none>
+highload-7897746876-f57p7   1/1     Running   0          73s     10.42.0.9    highload-vm   <none>           <none>
+highload-7897746876-jwtmh   1/1     Running   0          4m10s   10.42.0.2    highload-vm   <none>           <none>
+highload-7897746876-nb8tf   1/1     Running   0          4m11s   10.42.0.3    highload-vm   <none>           <none>
+highload-7897746876-rtz4s   1/1     Running   0          68s     10.42.0.10   highload-vm   <none>           <none>
+NAME       REFERENCE             TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+highload   Deployment/highload   cpu: <unknown>/70%   2         5         5          4m45s
+Name:                                                  highload
+Namespace:                                             highload
+Labels:                                                <none>
+Annotations:                                           <none>
+CreationTimestamp:                                     Thu, 24 Dec 2026 22:33:28 +0500
+Reference:                                             Deployment/highload
+Metrics:                                               ( current / target )
+  resource cpu on pods  (as a percentage of request):  <unknown> / 70%
+Min replicas:                                          2
+Max replicas:                                          5
+Deployment pods:                                       5 current / 5 desired
+Conditions:
+  Type            Status  Reason                   Message
+  ----            ------  ------                   -------
+  AbleToScale     True    SucceededGetScale        the HPA controller was able to get the target's current scale
+  ScalingActive   False   FailedGetResourceMetric  the HPA was unable to compute the replica count: failed to get cpu utilization: unable to get metrics for resource cpu: unable to fetch metrics from resource metrics API: the server is currently unable to handle the request (get pods.metrics.k8s.io)
+  ScalingLimited  True    TooManyReplicas          the desired replica count is more than the maximum replica count
+Events:
+  Type     Reason                        Age                  From                       Message
+  ----     ------                        ----                 ----                       -------
+  Normal   SuccessfulRescale             100s                 horizontal-pod-autoscaler  New size: 3; reason: cpu resource utilization (percentage of request) above target
+  Normal   SuccessfulRescale             81s                  horizontal-pod-autoscaler  New size: 5; reason: cpu resource utilization (percentage of request) above target
+  Warning  FailedGetResourceMetric       30s (x3 over 57s)    horizontal-pod-autoscaler  failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+  Warning  FailedComputeMetricsReplicas  30s (x3 over 52s)    horizontal-pod-autoscaler  invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+  Warning  FailedGetResourceMetric       12s (x8 over 3m59s)  horizontal-pod-autoscaler  failed to get cpu utilization: unable to get metrics for resource cpu: unable to fetch metrics from resource metrics API: the server is currently unable to handle the request (get pods.metrics.k8s.io)
+  Warning  FailedComputeMetricsReplicas  11s (x8 over 3m59s)  horizontal-pod-autoscaler  invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: unable to fetch metrics from resource metrics API: the server is currently unable to handle the request (get pods.metrics.k8s.io)

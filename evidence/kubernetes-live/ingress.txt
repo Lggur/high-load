@@ -1,0 +1,11 @@
+/analyze через Traefik
+Принято событий: 52. Аномалий после прогрева: 0.
+{"revision": "52", "samples": 51, "timestamp": "2026-12-24T17:36:18.374492Z", "forecast": {"cpu": 50, "rps": 500}, "z_score": {"cpu": 0, "rps": 0}, "anomaly": false}
+{"revision":"52","samples":51,"timestamp":"2026-12-24T17:36:18.374492Z","forecast":{"cpu":50,"rps":500},"z_score":{"cpu":0,"rps":0},"anomaly":false}
+HTTP 200
+
+/metrics через Traefik
+highload_anomalies_total 0
+highload_requests_total{route="analyze",status="200"} 1
+highload_requests_total{route="ingest",status="202"} 26
+HTTP 200

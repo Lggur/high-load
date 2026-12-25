@@ -1,0 +1,13 @@
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE
+highload   2/2     2            2           2m56s
+highload   2/3     2            2           3m8s
+highload   2/3     2            2           3m9s
+highload   2/3     2            2           3m11s
+highload   2/3     3            2           3m17s
+highload   2/5     3            2           3m27s
+highload   2/5     3            2           3m36s
+highload   2/5     3            2           3m42s
+highload   2/5     5            2           3m54s
+highload   3/5     5            3           4m15s
+highload   4/5     5            4           4m32s
+highload   5/5     5            5           4m35s

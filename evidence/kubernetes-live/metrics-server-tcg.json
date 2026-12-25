@@ -1,0 +1,7 @@
+[
+  {"op":"test","path":"/spec/template/spec/containers/0/args/4","value":"--metric-resolution=15s"},
+  {"op":"replace","path":"/spec/template/spec/containers/0/args/4","value":"--metric-resolution=30s"},
+  {"op":"add","path":"/spec/template/spec/containers/0/args/-","value":"--kubelet-request-timeout=25s"},
+  {"op":"replace","path":"/spec/template/spec/containers/0/readinessProbe/timeoutSeconds","value":5},
+  {"op":"replace","path":"/spec/template/spec/containers/0/livenessProbe/timeoutSeconds","value":5}
+]

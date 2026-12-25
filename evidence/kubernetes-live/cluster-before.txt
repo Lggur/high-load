@@ -1,0 +1,25 @@
+Снимок перед нагрузкой
+2026-12-24T22:36:15+05:00
+Client Version: v1.32.5+k3s1
+Kustomize Version: v5.5.0
+Server Version: v1.32.5+k3s1
+NAME          STATUS   ROLES                  AGE     VERSION        INTERNAL-IP   EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION    CONTAINER-RUNTIME
+highload-vm   Ready    control-plane,master   2m56s   v1.32.5+k3s1   10.0.2.15     <none>        Alpine Linux v3.22   6.12.115-0-virt   containerd://2.0.5-k3s1.32
+NAMESPACE     NAME                              READY   STATUS    RESTARTS   AGE
+highload      highload-7897746876-jwtmh         1/1     Running   0          2m15s
+highload      highload-7897746876-nb8tf         1/1     Running   0          2m16s
+highload      redis-6c99b54b6b-2228g            1/1     Running   0          2m16s
+ingress       traefik-85cf5989bc-v67l2          1/1     Running   0          2m12s
+kube-system   coredns-697968c856-th4m7          1/1     Running   0          2m16s
+kube-system   metrics-server-6f4c6675d5-zhkbf   1/1     Running   0          2m16s
+NAME                                 CLASS     HOSTS   ADDRESS   PORTS   AGE
+ingress.networking.k8s.io/highload   traefik   *                 80      2m49s
+
+NAME                                           REFERENCE             TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/highload   Deployment/highload   cpu: 14%/70%   2         5         2          2m49s
+NAME                     SERVICE                      AVAILABLE   AGE
+v1beta1.metrics.k8s.io   kube-system/metrics-server   True        2m46s
+NAME                        CPU(cores)   MEMORY(bytes)
+highload-7897746876-jwtmh   5m           6Mi
+highload-7897746876-nb8tf   7m           5Mi
+redis-6c99b54b6b-2228g      107m         8Mi

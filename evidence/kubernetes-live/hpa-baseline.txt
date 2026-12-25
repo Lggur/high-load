@@ -1,0 +1,13 @@
+До нагрузки
+2026-12-24T22:36:22+05:00
+NAME                            READY   STATUS    RESTARTS   AGE
+pod/highload-7897746876-jwtmh   1/1     Running   0          2m22s
+pod/highload-7897746876-nb8tf   1/1     Running   0          2m23s
+pod/redis-6c99b54b6b-2228g      1/1     Running   0          2m23s
+
+NAME                                           REFERENCE             TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/highload   Deployment/highload   cpu: 12%/70%   2         5         2          2m55s
+NAME                        CPU(cores)   MEMORY(bytes)
+highload-7897746876-jwtmh   5m           6Mi
+highload-7897746876-nb8tf   7m           5Mi
+redis-6c99b54b6b-2228g      107m         8Mi

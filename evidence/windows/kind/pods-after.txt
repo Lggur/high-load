@@ -1,0 +1,8 @@
+NAME                            READY   STATUS    RESTARTS   AGE     IP            NODE                     NOMINATED NODE   READINESS GATES
+alert-journal-b6cf7749f-r5zzm   1/1     Running   0          8m43s   10.244.0.26   highload-control-plane   <none>           <none>
+highload-597867fdfc-bbd52       1/1     Running   0          4m49s   10.244.0.28   highload-control-plane   <none>           <none>
+highload-597867fdfc-dx88s       1/1     Running   0          25m     10.244.0.19   highload-control-plane   <none>           <none>
+highload-597867fdfc-k5np9       1/1     Running   0          4m33s   10.244.0.29   highload-control-plane   <none>           <none>
+highload-597867fdfc-kkn97       1/1     Running   0          4m49s   10.244.0.27   highload-control-plane   <none>           <none>
+highload-597867fdfc-w2qwk       1/1     Running   0          25m     10.244.0.20   highload-control-plane   <none>           <none>
+redis-6c99b54b6b-4fqd5          1/1     Running   0          42m     10.244.0.10   highload-control-plane   <none>           <none>

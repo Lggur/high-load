@@ -1,0 +1,11 @@
+{
+  "duration_s": 30.000382902,
+  "target_rps": 1000,
+  "requests": 27313,
+  "dropped": 2687,
+  "succeeded": 27243,
+  "actual_rps": 910.4217132568384,
+  "success_pct": 90.81,
+  "mean_ms": 14.612933723318566,
+  "p95_ms": 1.757008
+}

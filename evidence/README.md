@@ -33,22 +33,3 @@ kind load image-archive runs/image/highload.tar --name highload
 ```
 
 Сценарий стандартного развёртывания собирает образ из Dockerfile. Сбор Prometheus и доставка Alertmanager проверены напрямую через порт локального Go-сервиса. Оба дашборда открыты в Grafana 13.4.1. Графики HTTP сняты во время отдельной демонстрации мониторинга с целевыми 500 RPS. Панель реплик требует kube-state-metrics на рабочем кластере.
-
-## Скриншоты
-
-Скриншоты 01–07 и 09 показывают фактические ответы и выводы команд в оформлении для чтения. Скриншоты 08 и 10 сняты в Prometheus, 11 и 12 в Grafana.
-
-| № | Снимок |
-| --- | --- |
-| 01 | [Локальный ответ /analyze](screenshots/01-http-analyze.png) |
-| 02 | [Расчёт точности](screenshots/02-analytics.png) |
-| 03 | [Пять минут нагрузки](screenshots/03-load.png) |
-| 04 | [Сравнение кэша](screenshots/04-cache.png) |
-| 05 | [Политики Redis](screenshots/05-redis-eviction.png) |
-| 06 | [Профиль CPU](screenshots/06-pprof.png) |
-| 07 | [Поды, Ingress и HPA в API](screenshots/07-kubernetes-api.png) |
-| 08 | [Активная цель Prometheus](screenshots/08-prometheus-targets.png) |
-| 09 | [Доставка оповещения](screenshots/09-alert-delivery.png) |
-| 10 | [Правило Prometheus](screenshots/10-prometheus-rule.png) |
-| 11 | [Дашборд HTTP и кэша](screenshots/11-grafana-http.png) |
-| 12 | [Дашборд аномалий](screenshots/12-grafana-anomalies.png) |

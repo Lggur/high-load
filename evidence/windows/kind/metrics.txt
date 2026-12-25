@@ -1,0 +1,25 @@
+# HELP highload_anomalies_total Количество обнаруженных аномальных событий.
+# TYPE highload_anomalies_total counter
+highload_anomalies_total 0
+# HELP highload_cache_total Обращения к Redis за кэшированным результатом.
+# TYPE highload_cache_total counter
+highload_cache_total{result="hit"} 56324
+# HELP highload_request_duration_seconds Длительность обработки HTTP-запроса.
+# TYPE highload_request_duration_seconds histogram
+highload_request_duration_seconds_bucket{route="analyze",le="0.001"} 56320
+highload_request_duration_seconds_bucket{route="analyze",le="0.0025"} 56323
+highload_request_duration_seconds_bucket{route="analyze",le="0.005"} 56324
+highload_request_duration_seconds_bucket{route="analyze",le="0.01"} 56324
+highload_request_duration_seconds_bucket{route="analyze",le="0.025"} 56324
+highload_request_duration_seconds_bucket{route="analyze",le="0.05"} 56324
+highload_request_duration_seconds_bucket{route="analyze",le="0.1"} 56324
+highload_request_duration_seconds_bucket{route="analyze",le="0.25"} 56324
+highload_request_duration_seconds_bucket{route="analyze",le="0.5"} 56324
+highload_request_duration_seconds_bucket{route="analyze",le="1"} 56324
+highload_request_duration_seconds_bucket{route="analyze",le="2"} 56324
+highload_request_duration_seconds_bucket{route="analyze",le="+Inf"} 56324
+highload_request_duration_seconds_sum{route="analyze"} 8.59409569700001
+highload_request_duration_seconds_count{route="analyze"} 56324
+# HELP highload_requests_total Количество запросов аналитики и приёма.
+# TYPE highload_requests_total counter
+highload_requests_total{route="analyze",status="200"} 56324

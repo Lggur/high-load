@@ -1,0 +1,94 @@
+Switched to context "kind-highload".
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 369B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/golang:1.24.11-alpine
+#2 DONE 0.6s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 119B 0.0s done
+#3 DONE 0.0s
+
+#4 [build 1/7] FROM docker.io/library/golang:1.24.11-alpine@sha256:ef75fa8822a4c0fb53a390548b3dc1c39639339ec3373c58f5441117e1ff46ae
+#4 resolve docker.io/library/golang:1.24.11-alpine@sha256:ef75fa8822a4c0fb53a390548b3dc1c39639339ec3373c58f5441117e1ff46ae 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 320B 0.0s done
+#5 DONE 0.0s
+
+#6 [build 5/7] COPY cmd/service ./cmd/service
+#6 CACHED
+
+#7 [build 7/7] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /service ./cmd/service
+#7 CACHED
+
+#8 [build 2/7] WORKDIR /src
+#8 CACHED
+
+#9 [build 3/7] COPY go.mod go.sum ./
+#9 CACHED
+
+#10 [build 6/7] COPY internal ./internal
+#10 CACHED
+
+#11 [build 4/7] RUN go mod download
+#11 CACHED
+
+#12 [stage-1 1/1] COPY --from=build /service /service
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:259a4b9fa57ce55ffcc01109d1c80aec0cd1c70b6de2b9eeb32b2aae6a1f852e done
+#13 exporting config sha256:3626d58626c73e6b314ca50154645619bef62816aca32be8367cd724ebbc3fd6
+#13 exporting config sha256:3626d58626c73e6b314ca50154645619bef62816aca32be8367cd724ebbc3fd6 done
+#13 exporting attestation manifest sha256:14133f3ca1c742de4f79eab4275f43cc857c99a02b8ca49117162094c3edff8b 0.0s done
+#13 exporting manifest list sha256:0353a97df3779b8b32e4e5d1a8fc5196f9a646161e858ff924a03ea7f9f350f3 0.0s done
+#13 naming to docker.io/library/highload:local done
+#13 unpacking to docker.io/library/highload:local done
+#13 DONE 0.1s
+13484768
+Image: "highload:local" with ID "sha256:0353a97df3779b8b32e4e5d1a8fc5196f9a646161e858ff924a03ea7f9f350f3" not yet present on node "highload-control-plane", loading...
+Release "traefik" has been upgraded. Happy Helming!
+NAME: traefik
+LAST DEPLOYED: Fri Dec 25 00:01:49 2026
+NAMESPACE: ingress
+STATUS: deployed
+REVISION: 3
+TEST SUITE: None
+NOTES:
+traefik with docker.io/traefik:v3.6.2 has been deployed successfully on ingress namespace !
+Release "metrics-server" has been upgraded. Happy Helming!
+NAME: metrics-server
+LAST DEPLOYED: Fri Dec 25 00:01:51 2026
+NAMESPACE: kube-system
+STATUS: deployed
+REVISION: 3
+TEST SUITE: None
+NOTES:
+***********************************************************************
+* Metrics Server                                                      *
+***********************************************************************
+  Chart version: 3.13.0
+  App version:   0.8.0
+  Image tag:     registry.k8s.io/metrics-server/metrics-server:v0.8.0
+***********************************************************************
+namespace/highload unchanged
+deployment.apps/redis unchanged
+service/redis unchanged
+deployment.apps/highload unchanged
+service/highload unchanged
+ingress.networking.k8s.io/highload unchanged
+horizontalpodautoscaler.autoscaling/highload unchanged
+deployment.apps/highload restarted
+deployment "redis" successfully rolled out
+Waiting for deployment "highload" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "highload" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "highload" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "highload" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "highload" rollout to finish: 1 old replicas are pending termination...
+deployment "highload" successfully rolled out

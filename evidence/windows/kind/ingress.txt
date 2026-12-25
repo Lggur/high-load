@@ -1,0 +1,2 @@
+Принято событий: 52. Аномалий после прогрева: 0.
+{"revision": "156", "samples": 51, "timestamp": "2026-12-24T21:22:28.949103Z", "forecast": {"cpu": 50, "rps": 500}, "z_score": {"cpu": 0, "rps": 0}, "anomaly": false}

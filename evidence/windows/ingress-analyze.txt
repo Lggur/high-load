@@ -1,0 +1,2 @@
+{"revision":"52","samples":51,"timestamp":"2026-12-24T21:20:09.86032Z","forecast":{"cpu":50,"rps":500},"z_score":{"cpu":0,"rps":0},"anomaly":false}
+HTTP 200

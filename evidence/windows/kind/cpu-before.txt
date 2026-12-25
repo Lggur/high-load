@@ -1,0 +1,5 @@
+NAME                            CPU(cores)   MEMORY(bytes)
+alert-journal-b6cf7749f-r5zzm   1m           11Mi
+highload-597867fdfc-dx88s       1m           9Mi
+highload-597867fdfc-w2qwk       1m           9Mi
+redis-6c99b54b6b-4fqd5          5m           3Mi

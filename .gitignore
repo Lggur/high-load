@@ -1,2 +1,7 @@
 /bin/
 /runs/
+
+/output/
+/evidence/screenshots/
+/evidence/screenshots.zip
+/evidence/kubernetes-live/hpa-watch.png

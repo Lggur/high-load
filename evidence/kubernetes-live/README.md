@@ -23,7 +23,6 @@ HPA дважды увеличил Deployment по загрузке CPU. Снач
 | [deployment-watch.txt](deployment-watch.txt) | Число готовых и целевых реплик Deployment |
 | [hpa-scaled.txt](hpa-scaled.txt) | Состояние после первого увеличения числа готовых pod’ов |
 | [hpa-peak.txt](hpa-peak.txt) | Пять готовых pod’ов и события SuccessfulRescale |
-| [hpa-watch.png](hpa-watch.png) | Скриншот фрагментов фактического вывода kubectl |
 | [load.json](load.json) | Результаты пяти минут GET /analyze через Traefik |
 | [cluster-after.txt](cluster-after.txt) | Поды и HPA в конце нагрузки |
 | [recovery.txt](recovery.txt) | Повторные проверки API метрик и Ingress после нагрузочного прогона |

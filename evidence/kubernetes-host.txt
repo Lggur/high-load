@@ -1,0 +1,5 @@
+Проверка среды исполнения контейнеров
+Docker CLI отсутствует.
+Сокет Docker отсутствует.
+net.ipv4.ip_forward=0
+time="2026-12-24T21:44:13+05:00" level=fatal msg="expected sysctl value \"net.ipv4.ip_forward\" to be \"1\", got \"0\"; try adding \"net.ipv4.ip_forward=1\" to /etc/sysctl.conf and running `sudo sysctl --system`"

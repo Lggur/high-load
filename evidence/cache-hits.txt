@@ -1,0 +1,2 @@
+highload_cache_total{result="hit"} 30001
+highload_cache_total{result="miss"} 1

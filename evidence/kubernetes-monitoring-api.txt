@@ -1,0 +1,13 @@
+NAME                                    CREATED AT
+servicemonitors.monitoring.coreos.com   2026-12-24T16:48:27Z
+prometheusrules.monitoring.coreos.com   2026-12-24T16:48:27Z
+servicemonitor.monitoring.coreos.com/highload created
+prometheusrule.monitoring.coreos.com/highload created
+NAME                                            AGE
+servicemonitor.monitoring.coreos.com/highload   1s
+
+NAME                                            AGE
+prometheusrule.monitoring.coreos.com/highload   1s
+
+Валидация штатных ресурсов Kubernetes 1.32
+Summary: 9 resources found in 2 files - Valid: 9, Invalid: 0, Errors: 0, Skipped: 0

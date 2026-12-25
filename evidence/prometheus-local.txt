@@ -1,0 +1,41 @@
+# HELP highload_anomalies_total Количество обнаруженных аномальных событий.
+# TYPE highload_anomalies_total counter
+highload_anomalies_total 0
+# HELP highload_cache_total Обращения к Redis за кэшированным результатом.
+# TYPE highload_cache_total counter
+highload_cache_total{result="hit"} 299993
+highload_cache_total{result="miss"} 8
+# HELP highload_request_duration_seconds Длительность обработки HTTP-запроса.
+# TYPE highload_request_duration_seconds histogram
+highload_request_duration_seconds_bucket{route="analyze",le="0.001"} 283603
+highload_request_duration_seconds_bucket{route="analyze",le="0.0025"} 294219
+highload_request_duration_seconds_bucket{route="analyze",le="0.005"} 297917
+highload_request_duration_seconds_bucket{route="analyze",le="0.01"} 299403
+highload_request_duration_seconds_bucket{route="analyze",le="0.025"} 299946
+highload_request_duration_seconds_bucket{route="analyze",le="0.05"} 300001
+highload_request_duration_seconds_bucket{route="analyze",le="0.1"} 300001
+highload_request_duration_seconds_bucket{route="analyze",le="0.25"} 300001
+highload_request_duration_seconds_bucket{route="analyze",le="0.5"} 300001
+highload_request_duration_seconds_bucket{route="analyze",le="1"} 300001
+highload_request_duration_seconds_bucket{route="analyze",le="2"} 300001
+highload_request_duration_seconds_bucket{route="analyze",le="+Inf"} 300001
+highload_request_duration_seconds_sum{route="analyze"} 144.42125719999638
+highload_request_duration_seconds_count{route="analyze"} 300001
+highload_request_duration_seconds_bucket{route="ingest",le="0.001"} 52
+highload_request_duration_seconds_bucket{route="ingest",le="0.0025"} 52
+highload_request_duration_seconds_bucket{route="ingest",le="0.005"} 52
+highload_request_duration_seconds_bucket{route="ingest",le="0.01"} 52
+highload_request_duration_seconds_bucket{route="ingest",le="0.025"} 52
+highload_request_duration_seconds_bucket{route="ingest",le="0.05"} 52
+highload_request_duration_seconds_bucket{route="ingest",le="0.1"} 52
+highload_request_duration_seconds_bucket{route="ingest",le="0.25"} 52
+highload_request_duration_seconds_bucket{route="ingest",le="0.5"} 52
+highload_request_duration_seconds_bucket{route="ingest",le="1"} 52
+highload_request_duration_seconds_bucket{route="ingest",le="2"} 52
+highload_request_duration_seconds_bucket{route="ingest",le="+Inf"} 52
+highload_request_duration_seconds_sum{route="ingest"} 0.012251744
+highload_request_duration_seconds_count{route="ingest"} 52
+# HELP highload_requests_total Количество запросов аналитики и приёма.
+# TYPE highload_requests_total counter
+highload_requests_total{route="analyze",status="200"} 300001
+highload_requests_total{route="ingest",status="202"} 52

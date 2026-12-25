@@ -1,0 +1,34 @@
+Проверка Kubernetes API K3s, режим без агента
+Client Version: v1.32.5+k3s1
+Kustomize Version: v5.5.0
+Server Version: v1.32.5+k3s1
+
+Объекты Go-сервиса и Redis
+namespace/highload created
+deployment.apps/redis created
+service/redis created
+deployment.apps/highload created
+service/highload created
+ingress.networking.k8s.io/highload created
+horizontalpodautoscaler.autoscaling/highload created
+deployment.apps/alert-journal created
+service/alert-journal created
+
+Узлы, поды, сервисы, Ingress и HPA
+No resources found
+NAME                                READY   STATUS    RESTARTS   AGE
+pod/alert-journal-b6cf7749f-l8974   0/1     Pending   0          4s
+pod/highload-7897746876-gmgg2       0/1     Pending   0          4s
+pod/highload-7897746876-ltcl2       0/1     Pending   0          4s
+pod/redis-6c99b54b6b-w2npx          0/1     Pending   0          4s
+
+NAME                    TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/alert-journal   ClusterIP   10.43.16.211    <none>        8080/TCP   4s
+service/highload        ClusterIP   10.43.28.86     <none>        8080/TCP   4s
+service/redis           ClusterIP   10.43.186.213   <none>        6379/TCP   4s
+
+NAME                                 CLASS     HOSTS   ADDRESS   PORTS   AGE
+ingress.networking.k8s.io/highload   traefik   *                 80      4s
+
+NAME                                           REFERENCE             TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/highload   Deployment/highload   cpu: <unknown>/70%   2         5         0          4s

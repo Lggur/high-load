@@ -1,0 +1,5 @@
+Архив контейнерного образа из scratch, собранный через crane
+Размер архива, байт: 4247040
+[{"Config":"sha256:aa49e8cd13a6d880764a393eea388af5aae934f548c0d32f3cfaf7584fe75ff5","RepoTags":["highload:local"],"Layers":["7658c5fb81bc72125a0a49eaccdd76ea21835c2586e3cee57430aaacdc283008.tar.gz"]}]
+Конфигурация контейнера
+{"architecture":"amd64","created":"0001-01-01T00:00:00Z","history":[{"created":"0001-01-01T00:00:00Z"}],"os":"linux","rootfs":{"type":"layers","diff_ids":["sha256:ffe9322b717ed73a0ef421846717af416d167cb3230556af9a7d2301ff83bc67"]},"config":{"Entrypoint":["/service"],"User":"65532:65532","ExposedPorts":{"8080/tcp":{}}}}

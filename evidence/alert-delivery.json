@@ -1,0 +1,34 @@
+{
+  "receiver": "highload",
+  "status": "firing",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "HighloadAnomalyBurst"
+      },
+      "annotations": {
+        "description": "Проверьте поступающие значения CPU и RPS.",
+        "summary": "Более пяти аномалий за минуту"
+      },
+      "startsAt": "2026-12-24T16:48:21.275Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://leops:19090/graph?g0.expr=sum%28increase%28highload_anomalies_total%5B1m%5D%29%29+%3E+5&g0.tab=1",
+      "fingerprint": "3495f17a75f3f08f"
+    }
+  ],
+  "groupLabels": {
+    "alertname": "HighloadAnomalyBurst"
+  },
+  "commonLabels": {
+    "alertname": "HighloadAnomalyBurst"
+  },
+  "commonAnnotations": {
+    "description": "Проверьте поступающие значения CPU и RPS.",
+    "summary": "Более пяти аномалий за минуту"
+  },
+  "externalURL": "http://leops:19093",
+  "version": "4",
+  "groupKey": "{}/{alertname=\"HighloadAnomalyBurst\"}:{alertname=\"HighloadAnomalyBurst\"}",
+  "truncatedAlerts": 0
+}

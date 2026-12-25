@@ -1,0 +1,1 @@
+{"status":"success","data":{"alerts":[{"labels":{"alertname":"HighloadAnomalyBurst"},"annotations":{"description":"Проверьте поступающие значения CPU и RPS.","summary":"Более пяти аномалий за минуту"},"state":"firing","activeAt":"2026-12-24T16:48:21.275555127Z","value":"8.127524999999999e+00"}]}}

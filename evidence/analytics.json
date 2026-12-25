@@ -1,0 +1,14 @@
+{
+  "seed": 42,
+  "samples": 1000,
+  "anomalies": 25,
+  "true_positive": 25,
+  "false_positive": 1,
+  "normal": 925,
+  "cpu_mape_pct": 3.3670197586551747,
+  "rps_mape_pct": 3.353543900360012,
+  "recall_pct": 100,
+  "false_positive_rate_pct": 0.10810810810810811,
+  "cpu_zero": 0,
+  "rps_zero": 0
+}

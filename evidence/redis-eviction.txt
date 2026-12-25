@@ -1,0 +1,8 @@
+Политика volatile-lru
+errors: 0, replies: 220
+evicted_keys:163
+Событий в защищённом окне: 1
+Политика noeviction
+errors: 163, replies: 220
+evicted_keys:0
+Событий в защищённом окне: 1

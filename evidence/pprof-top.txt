@@ -1,0 +1,163 @@
+File: service
+Build ID: b353fc69fd82b41eef1001eb19729507f05f7dce
+Type: cpu
+Time: 2026-12-24 21:40:49 +05
+Duration: 30.12s, Total samples = 10.47s (34.76%)
+Showing nodes accounting for 8.08s, 77.17% of 10.47s total
+Dropped 322 nodes (cum <= 0.05s)
+      flat  flat%   sum%        cum   cum%
+     4.87s 46.51% 46.51%      4.87s 46.51%  internal/runtime/syscall.Syscall6
+     0.86s  8.21% 54.73%      0.86s  8.21%  runtime.futex
+     0.15s  1.43% 56.16%      0.15s  1.43%  runtime.usleep
+     0.14s  1.34% 57.50%      0.14s  1.34%  time.runtimeNow
+     0.09s  0.86% 58.36%      0.11s  1.05%  runtime.casgstatus
+     0.08s  0.76% 59.12%      0.08s  0.76%  runtime.nanotime (inline)
+     0.08s  0.76% 59.89%      0.08s  0.76%  runtime.nextFreeFast (inline)
+     0.07s  0.67% 60.55%      0.07s  0.67%  internal/runtime/maps.(*Iter).Next
+     0.07s  0.67% 61.22%      2.24s 21.39%  runtime.findRunnable
+     0.07s  0.67% 61.89%      0.08s  0.76%  runtime.lock2
+     0.06s  0.57% 62.46%      0.08s  0.76%  runtime.exitsyscallfast
+     0.06s  0.57% 63.04%      0.06s  0.57%  runtime.memmove
+     0.06s  0.57% 63.61%      1.18s 11.27%  runtime.netpoll
+     0.05s  0.48% 64.09%      0.35s  3.34%  runtime.mallocgc
+     0.05s  0.48% 64.57%      2.36s 22.54%  runtime.schedule
+     0.05s  0.48% 65.04%      0.06s  0.57%  runtime.unlock2
+     0.04s  0.38% 65.43%      0.06s  0.57%  internal/runtime/maps.(*Map).getWithoutKeySmallFastStr
+     0.04s  0.38% 65.81%      0.29s  2.77%  runtime.stealWork
+     0.03s  0.29% 66.09%      0.23s  2.20%  context.WithDeadlineCause
+     0.03s  0.29% 66.38%      0.98s  9.36%  github.com/redis/go-redis/v9/internal/pool.(*Conn).WithReader
+     0.03s  0.29% 66.67%      0.12s  1.15%  github.com/redis/go-redis/v9/internal/proto.(*Writer).WriteArgs
+     0.03s  0.29% 66.95%      1.46s 13.94%  internal/poll.(*FD).Read
+     0.03s  0.29% 67.24%      2.66s 25.41%  internal/poll.(*FD).Write
+     0.03s  0.29% 67.53%      0.35s  3.34%  internal/poll.runtime_pollSetDeadline
+     0.03s  0.29% 67.81%      0.29s  2.77%  net/http.(*connReader).backgroundRead
+     0.03s  0.29% 68.10%      0.06s  0.57%  runtime.(*timer).stop
+     0.03s  0.29% 68.39%      0.06s  0.57%  runtime.(*timer).unlock (inline)
+     0.03s  0.29% 68.67%      0.06s  0.57%  runtime.execute
+     0.03s  0.29% 68.96%      0.44s  4.20%  runtime.mPark (inline)
+     0.03s  0.29% 69.25%      0.22s  2.10%  runtime.mallocgcSmallScanNoHeader
+     0.03s  0.29% 69.53%      0.06s  0.57%  runtime.mapIterNext
+     0.03s  0.29% 69.82%      0.08s  0.76%  runtime.mapaccess1_faststr
+     0.03s  0.29% 70.11%      0.41s  3.92%  runtime.notesleep
+     0.02s  0.19% 70.30%      0.81s  7.74%  bufio.(*Reader).ReadSlice
+     0.02s  0.19% 70.49%      2.82s 26.93%  bufio.(*Writer).Flush
+     0.02s  0.19% 70.68%      4.45s 42.50%  github.com/redis/go-redis/v9.(*Client).Process
+     0.02s  0.19% 70.87%      0.86s  8.21%  github.com/redis/go-redis/v9.(*StringCmd).readReply
+     0.02s  0.19% 71.06%      2.61s 24.93%  github.com/redis/go-redis/v9/internal/pool.(*Conn).WithWriter
+     0.02s  0.19% 71.25%      0.11s  1.05%  github.com/redis/go-redis/v9/internal/pool.(*Conn).deadline
+     0.02s  0.19% 71.44%      0.49s  4.68%  github.com/redis/go-redis/v9/internal/pool.connCheck.func1
+     0.02s  0.19% 71.63%      0.08s  0.76%  internal/poll.runtime_pollWait
+     0.02s  0.19% 71.82%      1.08s 10.32%  internal/runtime/syscall.EpollWait
+     0.02s  0.19% 72.02%      1.50s 14.33%  net.(*conn).Read
+     0.02s  0.19% 72.21%      0.53s  5.06%  net/http.(*connReader).Read
+     0.02s  0.19% 72.40%      5.13s 49.00%  net/http.HandlerFunc.ServeHTTP
+     0.02s  0.19% 72.59%      0.06s  0.57%  net/textproto.canonicalMIMEHeaderKey
+     0.02s  0.19% 72.78%      0.18s  1.72%  runtime.(*timer).modify
+     0.02s  0.19% 72.97%      0.14s  1.34%  runtime.exitsyscall
+     0.02s  0.19% 73.16%      0.51s  4.87%  runtime.notewakeup
+     0.02s  0.19% 73.35%      2.38s 22.73%  runtime.park_m
+     0.02s  0.19% 73.54%      0.18s  1.72%  runtime.runqsteal
+     0.02s  0.19% 73.73%      0.71s  6.78%  runtime.systemstack
+     0.02s  0.19% 73.93%      0.16s  1.53%  time.Now
+     0.01s 0.096% 74.02%      0.54s  5.16%  bufio.(*Reader).Peek
+     0.01s 0.096% 74.12%      1.31s 12.51%  bufio.(*Reader).fill
+     0.01s 0.096% 74.21%      0.08s  0.76%  context.(*cancelCtx).propagateCancel
+     0.01s 0.096% 74.31%      0.06s  0.57%  github.com/prometheus/client_golang/prometheus.(*CounterVec).GetMetricWithLabelValues (inline)
+     0.01s 0.096% 74.40%      4.42s 42.22%  github.com/redis/go-redis/v9.(*baseClient).process
+     0.01s 0.096% 74.50%      4.41s 42.12%  github.com/redis/go-redis/v9.(*baseClient).withConn
+     0.01s 0.096% 74.59%      4.43s 42.31%  github.com/redis/go-redis/v9.(*hooksMixin).processHook (inline)
+     0.01s 0.096% 74.69%      0.84s  8.02%  github.com/redis/go-redis/v9/internal/proto.(*Reader).ReadString
+     0.01s 0.096% 74.79%      0.79s  7.55%  github.com/redis/go-redis/v9/internal/proto.(*Reader).readLine
+     0.01s 0.096% 74.88%      0.10s  0.96%  internal/poll.(*pollDesc).waitRead (inline)
+     0.01s 0.096% 74.98%      0.39s  3.72%  internal/poll.setDeadlineImpl
+     0.01s 0.096% 75.07%      5.11s 48.81%  main.run.(*service).track.func6
+     0.01s 0.096% 75.17%      0.28s  2.67%  net.(*conn).SetReadDeadline
+     0.01s 0.096% 75.26%      0.54s  5.16%  net.(*rawConn).Read
+     0.01s 0.096% 75.36%      5.26s 50.24%  net/http.(*ServeMux).ServeHTTP
+     0.01s 0.096% 75.45%      0.12s  1.15%  net/http.(*ServeMux).findHandler
+     0.01s 0.096% 75.55%      7.52s 71.82%  net/http.(*conn).serve
+     0.01s 0.096% 75.64%      0.20s  1.91%  net/http.(*connReader).startBackgroundRead
+     0.01s 0.096% 75.74%      0.06s  0.57%  net/http.Header.Clone (inline)
+     0.01s 0.096% 75.84%      0.07s  0.67%  net/http.Header.writeSubset
+     0.01s 0.096% 75.93%      5.27s 50.33%  net/http.serverHandler.ServeHTTP
+     0.01s 0.096% 76.03%      0.18s  1.72%  net/textproto.readMIMEHeader
+     0.01s 0.096% 76.12%      0.12s  1.15%  runtime.(*timer).maybeAdd
+     0.01s 0.096% 76.22%      0.34s  3.25%  runtime.entersyscall
+     0.01s 0.096% 76.31%      0.38s  3.63%  runtime.futexsleep
+     0.01s 0.096% 76.41%      0.07s  0.67%  runtime.isSystemGoroutine
+     0.01s 0.096% 76.50%      0.06s  0.57%  runtime.mapdelete_faststr
+     0.01s 0.096% 76.60%      0.24s  2.29%  runtime.newobject
+     0.01s 0.096% 76.70%      0.33s  3.15%  runtime.reentersyscall
+     0.01s 0.096% 76.79%      0.16s  1.53%  runtime.runqgrab
+     0.01s 0.096% 76.89%      0.28s  2.67%  runtime.startm
+     0.01s 0.096% 76.98%      0.46s  4.39%  runtime.stopm
+     0.01s 0.096% 77.08%      1.71s 16.33%  syscall.read
+     0.01s 0.096% 77.17%      2.60s 24.83%  syscall.write
+         0     0% 77.17%      0.06s  0.57%  context.WithCancel
+         0     0% 77.17%      0.23s  2.20%  context.WithDeadline (inline)
+         0     0% 77.17%      0.24s  2.29%  context.WithTimeout
+         0     0% 77.17%      0.06s  0.57%  github.com/prometheus/client_golang/prometheus.(*CounterVec).WithLabelValues
+         0     0% 77.17%      0.77s  7.35%  github.com/redis/go-redis/v9.(*baseClient)._getConn
+         0     0% 77.17%      4.41s 42.12%  github.com/redis/go-redis/v9.(*baseClient)._process
+         0     0% 77.17%      3.61s 34.48%  github.com/redis/go-redis/v9.(*baseClient)._process.func1
+         0     0% 77.17%      0.12s  1.15%  github.com/redis/go-redis/v9.(*baseClient)._process.func1.1
+         0     0% 77.17%      0.77s  7.35%  github.com/redis/go-redis/v9.(*baseClient).getConn
+         0     0% 77.17%      4.50s 42.98%  github.com/redis/go-redis/v9.cmdable.Get (inline)
+         0     0% 77.17%      0.12s  1.15%  github.com/redis/go-redis/v9.writeCmd
+         0     0% 77.17%      0.77s  7.35%  github.com/redis/go-redis/v9/internal/pool.(*ConnPool).Get
+         0     0% 77.17%      0.70s  6.69%  github.com/redis/go-redis/v9/internal/pool.(*ConnPool).isHealthyConn
+         0     0% 77.17%      0.66s  6.30%  github.com/redis/go-redis/v9/internal/pool.connCheck
+         0     0% 77.17%      0.79s  7.55%  github.com/redis/go-redis/v9/internal/proto.(*Reader).ReadLine
+         0     0% 77.17%      0.53s  5.06%  internal/poll.(*FD).RawRead
+         0     0% 77.17%      0.06s  0.57%  internal/poll.(*FD).SetDeadline (inline)
+         0     0% 77.17%      0.27s  2.58%  internal/poll.(*FD).SetReadDeadline (inline)
+         0     0% 77.17%      0.06s  0.57%  internal/poll.(*FD).SetWriteDeadline (inline)
+         0     0% 77.17%      0.09s  0.86%  internal/poll.(*pollDesc).wait
+         0     0% 77.17%      3.88s 37.06%  internal/poll.ignoringEINTRIO (inline)
+         0     0% 77.17%      4.71s 44.99%  main.(*service).analyze
+         0     0% 77.17%      0.13s  1.24%  main.replyJSON
+         0     0% 77.17%      0.06s  0.57%  net.(*conn).SetDeadline
+         0     0% 77.17%      0.06s  0.57%  net.(*conn).SetWriteDeadline
+         0     0% 77.17%      2.66s 25.41%  net.(*conn).Write
+         0     0% 77.17%      1.46s 13.94%  net.(*netFD).Read
+         0     0% 77.17%      0.06s  0.57%  net.(*netFD).SetDeadline (inline)
+         0     0% 77.17%      0.27s  2.58%  net.(*netFD).SetReadDeadline (inline)
+         0     0% 77.17%      0.06s  0.57%  net.(*netFD).SetWriteDeadline (inline)
+         0     0% 77.17%      2.66s 25.41%  net.(*netFD).Write
+         0     0% 77.17%      0.14s  1.34%  net/http.(*chunkWriter).Write
+         0     0% 77.17%      0.14s  1.34%  net/http.(*chunkWriter).writeHeader
+         0     0% 77.17%      0.77s  7.35%  net/http.(*conn).readRequest
+         0     0% 77.17%      0.18s  1.72%  net/http.(*connReader).abortPendingRead
+         0     0% 77.17%      0.08s  0.76%  net/http.(*response).WriteHeader
+         0     0% 77.17%      0.63s  6.02%  net/http.(*response).finishRequest
+         0     0% 77.17%      0.07s  0.67%  net/http.Header.WriteSubset (inline)
+         0     0% 77.17%      0.31s  2.96%  net/http.checkConnErrorWriter.Write
+         0     0% 77.17%      0.45s  4.30%  net/http.readRequest
+         0     0% 77.17%      0.18s  1.72%  net/textproto.(*Reader).ReadMIMEHeader (inline)
+         0     0% 77.17%      0.06s  0.57%  net/url.ParseRequestURI
+         0     0% 77.17%      0.06s  0.57%  net/url.parse
+         0     0% 77.17%      0.24s  2.29%  runtime.entersyscall_sysmon
+         0     0% 77.17%      0.49s  4.68%  runtime.futexwakeup
+         0     0% 77.17%      0.11s  1.05%  runtime.gcBgMarkWorker
+         0     0% 77.17%      0.10s  0.96%  runtime.gcBgMarkWorker.func2
+         0     0% 77.17%      0.10s  0.96%  runtime.gcDrain
+         0     0% 77.17%      0.07s  0.67%  runtime.goexit0
+         0     0% 77.17%      0.13s  1.24%  runtime.goready (inline)
+         0     0% 77.17%      0.08s  0.76%  runtime.lock (inline)
+         0     0% 77.17%      0.08s  0.76%  runtime.lockWithRank (inline)
+         0     0% 77.17%      0.08s  0.76%  runtime.mapIterStart
+         0     0% 77.17%      2.46s 23.50%  runtime.mcall
+         0     0% 77.17%      0.13s  1.24%  runtime.netpollgoready
+         0     0% 77.17%      0.13s  1.24%  runtime.netpollgoready.goready.func1
+         0     0% 77.17%      0.18s  1.72%  runtime.newproc
+         0     0% 77.17%      0.18s  1.72%  runtime.newproc.func1
+         0     0% 77.17%      0.13s  1.24%  runtime.ready
+         0     0% 77.17%      0.06s  0.57%  runtime.unlock (inline)
+         0     0% 77.17%      0.06s  0.57%  runtime.unlockWithRank (inline)
+         0     0% 77.17%      0.29s  2.77%  runtime.wakep
+         0     0% 77.17%      3.81s 36.39%  syscall.RawSyscall6
+         0     0% 77.17%      1.71s 16.33%  syscall.Read (inline)
+         0     0% 77.17%      4.29s 40.97%  syscall.Syscall
+         0     0% 77.17%      2.60s 24.83%  syscall.Write (inline)
+         0     0% 77.17%      0.15s  1.43%  time.AfterFunc
+         0     0% 77.17%      0.14s  1.34%  time.newTimer
